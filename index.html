@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title contenteditable="true">KENDRA, WILL YOU BE MY VALENTINE?</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Comic Sans MS', 'Poppins', cursive;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: #ffc0cb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: #ff6f91;
+      padding: 40px 30px;
+      border-radius: 25px;
+      text-align: center;
+      max-width: 420px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      animation: float 4s ease-in-out infinite;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    h1 {
+      color: #ff1e56;
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+      text-align: center;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px 22px;
+      border-radius: 20px;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .yes {
+      background: #ff1e56;
+      color: white;
+      box-shadow: 0 6px 15px rgba(255,30,86,0.4);
+    }
+
+    .no {
+      background: #eee;
+      color: #555;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .hearts {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      top: 0;
+      left: 0;
+      display: none;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 1.5rem;
+      animation: rise 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+    }
+
+    .message {
+      margin-top: 20px;
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .editable {
+      border: none;
+      background: #ffb6c1;
+      color: white;
+      padding: 15px 20px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      text-align: center;
+      width: 80%;
+      box-sizing: border-box;
+      outline: none;
+    }
+
+    .image-container {
+      margin-top: 15px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .image-container img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="hearts" id="hearts"></div>
+
+  <div class="card">
+    <h1 id="editableTitle">KENDRA, WILL YOU BE MY VALENTINE?</h1>
+
+    <div class="buttons">
+      <button class="yes" onclick="sayYes()">Yes</button>
+      <button class="no" onmouseover="moveNo(this)">No</button>
+    </div>
+
+    <div class="message" id="message">
+      <!-- Messages will appear here -->
+    </div>
+
+    <div class="image-container" id="images">
+      <!-- Images can be added here dynamically -->
+    </div>
+  </div>
+
+  <script>
+    const heartsContainer = document.getElementById('hearts');
+    const messageDiv = document.getElementById('message');
+    const imagesDiv = document.getElementById('images');
+    let heartsInterval = null;
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerText = '💖';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (4 + Math.random() * 3) + 's';
+      heartsContainer.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+
+    function moveNo(button) {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 200 - 100;
+      button.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function sayYes() {
+      heartsContainer.style.display = 'block';
+      if (!heartsInterval) {
+        heartsInterval = setInterval(createHeart, 500);
+      }
+
+      messageDiv.innerHTML = '';
+      const messages = [
+        'WOOOHOOOOO',
+        'I LOVE YOU SO VERY MUCH',
+        'MY GORGEOUS GIRLFRIEND'
+      ];
+
+      messages.forEach(msg => {
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.value = msg;
+        input.classList.add('editable');
+        messageDiv.appendChild(input);
+      });
+
+      messageDiv.style.display = 'flex';
+    }
+
+    // Function to add an image dynamically
+    function addImage(url) {
+      const img = document.createElement('img');
+      img.src = url;
+      img.alt = 'Valentine Image';
+      imagesDiv.appendChild(img);
+    }
+
+    // Example: Add images anywhere you want
+    // addImage('https://example.com/image1.jpg');
+    // addImage('https://example.com/image2.jpg');
+  </script>
+
+</body>
+</html>
